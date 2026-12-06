@@ -3,13 +3,14 @@ import ActorsToolbar from "./ActorsToolbar.jsx";
 import { actors } from "../data/actors.js";
 
 function ActorsPage() {
+  const popular = actors.filter(actor => actor.popularity >= 90);
   return (
     <>
       <section className="page__intro">
         <h1>השחקנים</h1>
         <p>מי משחק בסרטים שבקטלוג שלנו.</p>
       </section>
-
+      <ActorList title='שחקנים פופולריים' actors={popular} ></ActorList>
       <div className="toolbar">
         <ActorsToolbar />
         <button className="btn">רק זוכי אוסקר</button>
