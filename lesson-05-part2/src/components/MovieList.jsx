@@ -1,5 +1,6 @@
 import MovieCard from "./MovieCard.jsx";
 import "./MovieList.css";
+import { actors } from "../data/actors.js";
 
 function MovieList({ title, movies }) {
   return (
@@ -11,18 +12,25 @@ function MovieList({ title, movies }) {
         </p>
       ) : (
         <div className="movie-list__grid">
-          {movies.map(movie => (
-            <MovieCard
-              key={movie.id}
-              title={movie.title}
-              year={movie.year}
-              duration={movie.duration}
-              genre={movie.genre}
-              rating={movie.rating}
-              poster={movie.poster}
-              available={movie.available}
-            />
-          ))}
+          {movies.map(movie => {
+            const castNames = actors
+              .filter(actor => actor.movieIds.includes(movie.id))
+              .map(actor => actor.name);
+
+            return (
+              <MovieCard
+                key={movie.id}
+                title={movie.title}
+                year={movie.year}
+                duration={movie.duration}
+                genre={movie.genre}
+                rating={movie.rating}
+                poster={movie.poster}
+                available={movie.available}
+                castNames={castNames}
+              />
+            );
+          })}
         </div>
       )}
     </section>
