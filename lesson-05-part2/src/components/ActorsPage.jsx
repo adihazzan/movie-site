@@ -6,6 +6,11 @@ import { actors } from "../data/actors.js";
 function ActorsPage() {
   const [query, setQuery] = useState("");
   const [onlyOscars, setOnlyOscars] = useState(false);
+  const [country, setCountry] = useState("all");
+
+  const countries = actors
+    .map(actor => actor.country)
+    .filter((c, index, arr) => arr.indexOf(c) === index);
 
   const popular = actors.filter(actor => actor.popularity >= 90);
 
@@ -13,6 +18,9 @@ function ActorsPage() {
   let shownActors = actors;
   if (onlyOscars) {
     shownActors = shownActors.filter(actor => actor.oscars >= 1);
+  }
+  if (country !== "all") {
+    shownActors = shownActors.filter(actor => actor.country === country);
   }
   if (text !== "") {
     shownActors = shownActors.filter(actor =>
@@ -32,7 +40,13 @@ function ActorsPage() {
       </section>
       <ActorList title='שחקנים פופולריים' actors={popular} ></ActorList>
       <div className="toolbar">
-        <ActorsToolbar query={query} onQueryChange={setQuery} />
+        <ActorsToolbar
+          query={query}
+          onQueryChange={setQuery}
+          country={country}
+          onCountryChange={setCountry}
+          countries={countries}
+        />
         <button
           className={onlyOscars ? "btn btn--active" : "btn"}
           onClick={toggleOscars}
