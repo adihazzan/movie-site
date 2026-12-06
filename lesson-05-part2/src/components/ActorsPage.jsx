@@ -2,6 +2,7 @@ import ActorList from "./ActorList.jsx";
 import ActorsToolbar from "./ActorsToolbar.jsx";
 import { actors } from "../data/actors.js";
 
+
 function ActorsPage() {
   const popular = actors.filter(actor => actor.popularity >= 90);
   return (
