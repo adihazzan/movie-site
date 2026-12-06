@@ -1,7 +1,7 @@
 import ActorCard from "./ActorCard.jsx";
 import "./ActorList.css";
 
-function ActorList({ title, actors }) {
+function ActorList({ title, actors, selectedActorId, onSelectActor }) {
   return (
     <section className="actor-list">
       <h2 className="actor-list__title">{title}</h2>
@@ -14,6 +14,7 @@ function ActorList({ title, actors }) {
           {actors.map(actor => (
             <ActorCard
               key={actor.id}
+              id={actor.id}
               name={actor.name}
               birthYear={actor.birthYear}
               country={actor.country}
@@ -21,6 +22,8 @@ function ActorList({ title, actors }) {
               oscars={actor.oscars}
               photo={actor.photo}
               movieCount={actor.movieIds.length}
+              selected={actor.id === selectedActorId}
+              onSelect={onSelectActor}
             />
           ))}
         </div>

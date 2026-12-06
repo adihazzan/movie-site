@@ -1,13 +1,16 @@
 import { useState } from "react";
 import ActorList from "./ActorList.jsx";
 import ActorsToolbar from "./ActorsToolbar.jsx";
+import MovieList from "./MovieList.jsx";
 import { actors } from "../data/actors.js";
+import { movies } from "../data/movies.js";
 
 function ActorsPage() {
   const [query, setQuery] = useState("");
   const [onlyOscars, setOnlyOscars] = useState(false);
   const [country, setCountry] = useState("all");
   const [sortBy, setSortBy] = useState("name");
+  const [selectedActorId, setSelectedActorId] = useState(null);
 
   const countries = actors
     .map(actor => actor.country)
@@ -31,6 +34,15 @@ function ActorsPage() {
   shownActors = [...shownActors].sort(compareActors);
 
   const isFiltered = onlyOscars || country !== "all" || text !== "";
+
+  const selectedActor =
+    selectedActorId === null
+      ? null
+      : actors.find(actor => actor.id === selectedActorId) || null;
+
+  const actorMovies = selectedActor
+    ? movies.filter(movie => selectedActor.movieIds.includes(movie.id))
+    : [];
 
   function compareActors(a, b) {
     if (sortBy === "age") {
@@ -61,7 +73,28 @@ function ActorsPage() {
         <h1>השחקנים</h1>
         <p>מי משחק בסרטים שבקטלוג שלנו.</p>
       </section>
-      <ActorList title='שחקנים פופולריים' actors={popular} ></ActorList>
+      <ActorList
+        title="שחקנים פופולריים"
+        actors={popular}
+        selectedActorId={selectedActorId}
+        onSelectActor={setSelectedActorId}
+      />
+      {selectedActor && (
+        <section className="actor-movies">
+          <div className="actor-movies__header">
+            <button
+              className="btn actor-movies__close"
+              onClick={() => setSelectedActorId(null)}
+            >
+              סגירה
+            </button>
+          </div>
+          <MovieList
+            title={`הסרטים של ${selectedActor.name}`}
+            movies={actorMovies}
+          />
+        </section>
+      )}
       <div className="toolbar">
         <ActorsToolbar
           query={query}
@@ -88,6 +121,8 @@ function ActorsPage() {
       <ActorList
         title={`כל השחקנים (${shownActors.length})`}
         actors={shownActors}
+        selectedActorId={selectedActorId}
+        onSelectActor={setSelectedActorId}
       />
     </>
   );
