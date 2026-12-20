@@ -56,7 +56,7 @@ function App() {
   }
 
   function addMovie(movie) {
-    setMovieList(a=>[...a,movie]);
+    setMovieList([...movieList,movie]);
   }
 
   return (
